@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Theater — Watch Party</title>
-    <link rel="stylesheet" href="css/styles.css?v=23" />
+    <link rel="stylesheet" href="css/styles.css?v=24" />
   </head>
   <body class="theater-page">
     <div class="page">
@@ -113,14 +113,25 @@
               aria-hidden="true"
             >
               <label class="fs-quick-chat-label" for="fs-quick-chat-input">Message</label>
-              <input
-                type="text"
-                id="fs-quick-chat-input"
-                maxlength="500"
-                placeholder="Type a message… (empty box closes on its own)"
-                autocomplete="off"
-                aria-label="Fullscreen chat message"
-              />
+              <div class="fs-quick-chat-row">
+                <input
+                  type="text"
+                  id="fs-quick-chat-input"
+                  maxlength="500"
+                  placeholder="Type a message… (empty box closes on its own)"
+                  autocomplete="off"
+                  aria-label="Fullscreen chat message"
+                />
+                <button
+                  type="button"
+                  class="fs-quick-chat-dock"
+                  id="fs-quick-chat-dock"
+                  aria-label="Move chat up"
+                  title="Move up"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+                </button>
+              </div>
             </form>
           </div>
         </div>
@@ -175,7 +186,7 @@
     <script src="js/chat.js?v=17"></script>
     <script src="js/reactions.js?v=16"></script>
     <script src="js/fullscreen.js?v=7"></script>
-    <script src="js/shortcuts.js?v=4"></script>
-    <script src="js/theater.js?v=22"></script>
+    <script src="js/shortcuts.js?v=5"></script>
+    <script src="js/theater.js?v=23"></script>
   </body>
 </html>

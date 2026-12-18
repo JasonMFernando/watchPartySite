@@ -294,6 +294,7 @@
         shellEl: document.getElementById("player-shell"),
         quickForm: document.getElementById("fs-quick-chat"),
         quickInput: document.getElementById("fs-quick-chat-input"),
+        dockBtn: document.getElementById("fs-quick-chat-dock"),
       });
     }
   }

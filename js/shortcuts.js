@@ -24,6 +24,7 @@
     const chat = options.chat;
     const quickForm = options.quickForm;
     const quickInput = options.quickInput;
+    const dockBtn = options.dockBtn;
 
     if (!fullscreen || !reactions) {
       return { destroy: function () {} };
@@ -31,6 +32,29 @@
 
     let quickOpen = false;
     let emptyTimer = null;
+    // Session-only: default bottom; toggled position sticks until leave/reload.
+    let dockTop = false;
+
+    function syncDockUi() {
+      if (!quickForm) return;
+      quickForm.classList.toggle("is-top", dockTop);
+      if (!dockBtn) return;
+      dockBtn.setAttribute(
+        "aria-label",
+        dockTop ? "Move chat down" : "Move chat up"
+      );
+      dockBtn.title = dockTop ? "Move down" : "Move up";
+    }
+
+    function toggleDock() {
+      dockTop = !dockTop;
+      syncDockUi();
+      if (quickOpen && quickInput) {
+        try {
+          quickInput.focus();
+        } catch (_) {}
+      }
+    }
 
     function isFs() {
       return !!(fullscreen.isActive && fullscreen.isActive());
@@ -204,8 +228,16 @@
       setTimeout(function () {
         if (!quickOpen) return;
         if (document.activeElement === quickInput) return;
+        // Keep open when using the dock arrow (or anything inside the form).
+        if (quickForm && quickForm.contains(document.activeElement)) return;
         if (inputIsEmpty()) closeQuickChat(true);
       }, 0);
+    }
+
+    function onDockClick(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleDock();
     }
 
     if (quickForm) {
@@ -219,6 +251,16 @@
       quickInput.addEventListener("input", onQuickInput);
       quickInput.addEventListener("blur", onQuickBlur);
     }
+
+    if (dockBtn) {
+      dockBtn.addEventListener("click", onDockClick);
+      // Avoid input blur-close racing the click on some browsers.
+      dockBtn.addEventListener("mousedown", function (e) {
+        e.preventDefault();
+      });
+    }
+
+    syncDockUi();
 
     document.addEventListener("keydown", onKeyDown, true);
     document.addEventListener("fullscreenchange", onFsChange);
@@ -236,6 +278,9 @@
         if (quickInput) {
           quickInput.removeEventListener("input", onQuickInput);
           quickInput.removeEventListener("blur", onQuickBlur);
+        }
+        if (dockBtn) {
+          dockBtn.removeEventListener("click", onDockClick);
         }
         closeQuickChat(true);
         if (reactions.clearKeyboardFocus) reactions.clearKeyboardFocus();

@@ -174,6 +174,7 @@
       const title = document.createElement("div");
       title.className = "movie-title";
       title.textContent = movie.title;
+      title.title = movie.title || "";
 
       btn.appendChild(poster);
       btn.appendChild(title);
